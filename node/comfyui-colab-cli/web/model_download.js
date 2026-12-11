@@ -2,6 +2,7 @@
 // ダウンロードは Colab の VM 上で進み、この画面は進み具合を 1 秒ごとに尋ねて表示するだけなので、閉じても止まらない。
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
+import { anchorPopup } from "./popup.js";
 
 // ダイアログの右上に置く GitHub のマーク
 const REPOSITORY_URL = "https://github.com/NeviumX/ComfyUI-instance-colab-cli";
@@ -338,8 +339,10 @@ function mount(settings) {
   });
   // ダイアログの中で押したキーを ComfyUI のショートカットとして扱わせない
   dialog.addEventListener("keydown", (event) => event.stopPropagation());
+  // ダウンロードは VM 上で進むので、外を押して閉じても止まらない
+  const open = anchorPopup(dialog, button);
   button.addEventListener("click", async () => {
-    dialog.showModal();
+    open();
     await loadFolders();
     loadLedger();
     poll();  // 閉じている間に進んでいたダウンロードも表示する

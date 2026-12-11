@@ -3,6 +3,7 @@
 // ダイアログからは、出力をまとめて ZIP でダウンロードすることもできる。
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
+import { anchorPopup } from "./popup.js";
 
 const STOP_PATH = "/colab_cli/stop";
 // 停止ダイアログの右上に置く GitHub のマーク。空ならマークを出さない
@@ -227,9 +228,11 @@ function mount(settings) {
   dialog.addEventListener("cancel", (event) => { if (busy) event.preventDefault(); });
   // ダイアログの中で押したキーを ComfyUI のショートカットとして扱わせない
   dialog.addEventListener("keydown", (event) => event.stopPropagation());
+  // 要求を送っている間は、外を押しても閉じない。Esc と同じ扱い
+  const open = anchorPopup(dialog, button, () => !busy);
   button.addEventListener("click", () => {
     if (!busy) status.textContent = "";
-    dialog.showModal();
+    open();
   });
 
   document.head.appendChild(style);
