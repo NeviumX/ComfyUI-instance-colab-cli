@@ -12,52 +12,53 @@ const REPOSITORY_URL = "https://github.com/NeviumX/ComfyUI-instance-colab-cli";
 const TEXTS = {
   ja: {
     stop: "停止",
-    title: "ComfyUIを停止",
-    explain: "ランタイムを削除するとコンピューティングユニットの消費が止まり、Colab上のファイルはすべて消えます。Googleドライブのモデルは残ります。",
-    saveNote: "削除の前に、カスタムノードや設定などの環境をGoogleドライブに保存します。",
-    pull: "生成したファイルは、削除の前に手元の outputs フォルダーへコピーされます。",
+    title: "ComfyUI を停止",
+    explain: "ランタイムを削除するとコンピューティングユニットの消費が止まり、Colab 上のファイルはすべて削除されます。Google ドライブ上のモデルは残ります。",
+    saveNote: "削除前に、カスタムノードや設定などの環境を Google ドライブに保存します。",
+    pull: "生成したファイルは、削除前に手元の outputs フォルダーへコピーされます。",
     noPull: "生成したファイルは手元にコピーされません。必要なものは先に保存してください。",
-    disconnectNote: "接続だけを解除した場合ランタイムは動き続けて課金も続きます。start.bat で再接続できます。",
+    disconnectNote: "接続だけを解除した場合、ランタイムは稼働し続け、課金も継続します。start.bat で再接続できます。",
     delete: "接続を解除してランタイムを削除",
     disconnect: "接続だけを解除",
     cancel: "キャンセル",
     zip: "出力を ZIP でダウンロード",
-    zipChecking: "出力を確かめています…",
-    zipStarted: "ZIP のダウンロードを始めました。{files} 個のファイル、{size} です。大きいときは時間がかかります。",
+    zipChecking: "出力を確認しています…",
+    zipStarted: "ZIP のダウンロードを開始しました（{files} 件、計 {size}）。ファイルが大きい場合は時間がかかります。",
     zipEmpty: "ダウンロードできる出力はまだありません。",
-    zipFailed: "出力を確かめられませんでした。",
-    sending: "start.bat のウィンドウに伝えています…",
-    accepted: "処理しています。進み具合は start.bat のウィンドウで確認できます。",
-    deleted: "接続が切れました。ランタイムの削除の結果は start.bat のウィンドウで確認できます。",
-    disconnected: "接続を解除しました。ランタイムは動き続けています。使い終わったら stop.bat で削除してください。",
-    failed: "要求を送れませんでした。start.bat のウィンドウか stop.bat で操作してください。",
-    saveFailed: "環境を Google ドライブに保存できなかったので、ランタイムは削除していません。理由は start.bat のウィンドウに表示されています。",
+    zipFailed: "出力を確認できませんでした。",
+    sending: "start.bat のウィンドウにリクエストを送信しています…",
+    accepted: "処理中です。進捗は start.bat のウィンドウで確認できます。",
+    deleted: "接続が切断されました。ランタイム削除の結果は start.bat のウィンドウで確認できます。",
+    disconnected: "接続を解除しました。ランタイムは引き続き稼働しています。使い終わったら stop.bat で削除してください。",
+    failed: "リクエストを送信できませんでした。start.bat のウィンドウまたは stop.bat から操作してください。",
+    saveFailed: "環境を Google ドライブに保存できなかったため、ランタイムは削除していません。詳細は start.bat のウィンドウを確認してください。",
     slow: "start.bat のウィンドウから応答がありません。ウィンドウが開いているか確認するか、stop.bat で削除してください。",
-    repository: "GitHub のリポジトリ",
+    repository: "GitHub リポジトリ",
   },
   en: {
     stop: "Stop",
     title: "Stop ComfyUI",
-    explain: "Deleting the runtime stops compute-unit usage and erases every file on Colab. Models on Google Drive are kept.",
-    saveNote: "Before that, the environment with custom nodes and settings is saved to Google Drive.",
-    pull: "Generated files are copied to the local outputs folder before the runtime is deleted.",
-    noPull: "Generated files are not copied to this PC. Save what you need first.",
-    disconnectNote: "If you only disconnect, the runtime keeps running and keeps being billed. Reconnect with start.bat.",
-    delete: "Disconnect and delete the runtime",
+    explain: "Deleting the runtime stops compute unit usage and erases all files on Colab. Models on Google Drive are preserved.",
+    saveNote: "Your environment (custom nodes, settings, etc.) will be saved to Google Drive beforehand.",
+    pull: "Generated files will be copied to your local outputs folder before deletion.",
+    noPull: "Generated files will not be copied to your PC. Please save anything you need first.",
+    disconnectNote: "If you only disconnect, the runtime will keep running and consuming compute units. You can reconnect with start.bat.",
+    delete: "Disconnect and delete runtime",
     disconnect: "Disconnect only",
     cancel: "Cancel",
-    zip: "Download the outputs as a ZIP",
-    zipChecking: "Checking the outputs…",
-    zipStarted: "The ZIP download has started: {files} files, {size}. Large outputs take a while.",
-    zipEmpty: "There are no outputs to download yet.",
-    zipFailed: "Could not check the outputs.",
-    sending: "Telling the start.bat window…",
-    accepted: "Working on it. Follow the progress in the start.bat window.",
-    deleted: "Disconnected. Check the start.bat window for the result of deleting the runtime.",
+    zip: "Download outputs as ZIP",
+    zipChecking: "Checking outputs…",
+    zipStarted: "Started ZIP download ({files} files, {size}). Large downloads may take a while.",
+    zipStartedOne: "Started ZIP download (1 file, {size}). Large downloads may take a while.",
+    zipEmpty: "No outputs available to download yet.",
+    zipFailed: "Failed to check outputs.",
+    sending: "Sending request to the start.bat window…",
+    accepted: "Processing… Check the start.bat window for progress.",
+    deleted: "Disconnected. Check the start.bat window to confirm the runtime was deleted.",
     disconnected: "Disconnected. The runtime is still running. Delete it with stop.bat when you are done.",
-    failed: "Could not send the request. Use the start.bat window or stop.bat instead.",
-    saveFailed: "The environment could not be saved to Google Drive, so the runtime was not deleted. The start.bat window shows why.",
-    slow: "The start.bat window does not answer. Check that it is still open, or delete the runtime with stop.bat.",
+    failed: "Failed to send the request. Please use the start.bat window or stop.bat instead.",
+    saveFailed: "Failed to save the environment to Google Drive, so the runtime was not deleted. Check the start.bat window for details.",
+    slow: "No response from the start.bat window. Make sure it is still open, or delete the runtime with stop.bat.",
     repository: "GitHub repository",
   },
 };
@@ -115,7 +116,7 @@ function mount(settings) {
   dialog.id = "colab-stop-dialog";
   add(dialog, "h2", text.title);
   add(dialog, "p", [text.explain, settings.save_environment ? text.saveNote : "",
-                    settings.pull_outputs ? text.pull : text.noPull].filter(Boolean).join(" "));
+                    settings.pull_outputs ? text.pull : text.noPull].filter(Boolean).join(lang === "ja" ? "" : " "));
   add(dialog, "p", text.disconnectNote, "colab-stop-note");
   const status = add(dialog, "p", "", "colab-stop-status");
   const actions = add(dialog, "div", "", "colab-stop-actions");
@@ -219,7 +220,8 @@ function mount(settings) {
     document.body.appendChild(link);
     link.click();
     link.remove();
-    status.textContent = text.zipStarted.replace("{files}", summary.files).replace("{size}", sizeText(summary.bytes));
+    const startedText = summary.files === 1 && text.zipStartedOne ? text.zipStartedOne : text.zipStarted;
+    status.textContent = startedText.replace("{files}", summary.files).replace("{size}", sizeText(summary.bytes));
   };
   download.addEventListener("click", downloadOutputs);
   remove.addEventListener("click", () => ask(true));

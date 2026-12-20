@@ -43,42 +43,42 @@ SPARE = 1024 ** 3  # 取ってきた後もランタイムのディスクに残�
 
 TEXTS = {
     "ja": {
-        "source_url": "元の URL からダウンロード",
-        "source_drive_api": "Google ドライブから並列ダウンロード",
-        "source_drive_copy": "Google ドライブからコピー",
-        "no_space": "ランタイムのディスクの空きが足りないので、ランタイムには写しません。必要 {need}、空き {free}。",
+        "source_url": "元の URL からダウンロード中",
+        "source_drive_api": "Google ドライブから並列ダウンロード中",
+        "source_drive_copy": "Google ドライブからコピー中",
+        "no_space": "ランタイムのディスク空き容量が不足しているため、ランタイムにはコピーしません（必要: {need}、空き: {free}）。",
         "direct": "{reason} Google ドライブから直接読み込みます。",
-        "all_failed": "モデルを取得できませんでした: {name}。{reason}",
-        "no_source": "台帳に元の URL がありません。",
-        "size_mismatch": "大きさが台帳と違います。",
-        "hash_mismatch": "SHA256 が台帳と違います。",
+        "all_failed": "モデルを取得できませんでした: {name}（{reason}）",
+        "no_source": "台帳に元の URL が記録されていません。",
+        "size_mismatch": "ファイルサイズが台帳の記録と一致しません。",
+        "hash_mismatch": "SHA256 が台帳の記録と一致しません。",
         "no_drive_token": "Drive API の認証情報がありません。",
-        "drive_not_found": "Drive API でファイルが見つかりません。",
-        "range": "Drive API が範囲を指定した読み込みに応じませんでした。",
+        "drive_not_found": "Drive API でファイルが見つかりませんでした。",
+        "range": "Drive API が範囲指定リクエスト（Range）に応答しませんでした。",
         "backed_up": "Google ドライブにもコピーしました: {name}",
-        "source_to_drive": "Google ドライブへコピー",
-        "backup_failed": "Google ドライブにコピーできませんでした: {name}。{reason}",
-        "drive_exists": "ドライブに同じ名前のファイルがあります。",
-        "unsafe_place": "モデルの場所にリンクか、フォルダーではないものがあります: {place}",
+        "source_to_drive": "Google ドライブにコピー中",
+        "backup_failed": "Google ドライブにコピーできませんでした: {name}（{reason}）",
+        "drive_exists": "Google ドライブに同名のファイルがすでに存在します。",
+        "unsafe_place": "モデルの保存先にシンボリックリンク、またはフォルダー以外の要素が含まれています: {place}",
     },
     "en": {
-        "source_url": "Downloading from the original URL",
-        "source_drive_api": "Downloading from Google Drive in parallel",
+        "source_url": "Downloading from original URL",
+        "source_drive_api": "Downloading from Google Drive (parallel)",
         "source_drive_copy": "Copying from Google Drive",
-        "no_space": "Not enough free disk space on the runtime, so no copy is made there. Needed {need}, free {free}.",
-        "direct": "{reason} Reading it from Google Drive directly.",
-        "all_failed": "Could not get the model {name}. {reason}",
-        "no_source": "The ledger has no original URL for it.",
-        "size_mismatch": "The size differs from the ledger.",
-        "hash_mismatch": "The SHA256 differs from the ledger.",
-        "no_drive_token": "No credentials for the Drive API.",
-        "drive_not_found": "The Drive API cannot find the file.",
-        "range": "The Drive API did not answer a ranged read.",
-        "backed_up": "Also copied to Google Drive: {name}",
+        "no_space": "Not enough free disk space on the runtime to cache a local copy (needed: {need}, free: {free}).",
+        "direct": "{reason} Reading directly from Google Drive.",
+        "all_failed": "Failed to fetch model {name}: {reason}",
+        "no_source": "No original URL is recorded in the ledger.",
+        "size_mismatch": "File size does not match the ledger record.",
+        "hash_mismatch": "SHA256 does not match the ledger record.",
+        "no_drive_token": "No Drive API credentials available.",
+        "drive_not_found": "File not found via Drive API.",
+        "range": "Drive API did not support a ranged read request.",
+        "backed_up": "Copied to Google Drive: {name}",
         "source_to_drive": "Copying to Google Drive",
-        "backup_failed": "Could not copy {name} to Google Drive. {reason}",
-        "drive_exists": "A file with the same name is already on Drive.",
-        "unsafe_place": "The place of the model has a link or something that is not a folder: {place}",
+        "backup_failed": "Failed to copy {name} to Google Drive: {reason}",
+        "drive_exists": "A file with the same name already exists on Google Drive.",
+        "unsafe_place": "Model path contains a symlink or non-directory component: {place}",
     },
 }
 
@@ -473,11 +473,12 @@ def parallel_fill(fd, total, read_range, report, interrupted, workers):
         while pending:
             finished, pending = wait(pending, timeout=0.5, return_when=FIRST_EXCEPTION)
             for future in finished:
-                if future.exception():
+                err = future.exception()
+                if err is not None:
                     stop.set()
                     for other in pending:
                         other.cancel()
-                    raise future.exception()
+                    raise err
             if interrupted():
                 stop.set()
                 for other in pending:
