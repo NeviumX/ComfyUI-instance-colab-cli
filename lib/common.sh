@@ -51,6 +51,8 @@ OUTPUT_REMOTE="$COMFY_BASE/output"
 # モデルのダウンロードに使うトークン。config.local.env に書く
 HF_TOKEN="${HF_TOKEN:-}"
 CIVITAI_TOKEN="${CIVITAI_TOKEN:-}"
+RETRY_UNTIL_ASSIGNED="${RETRY_UNTIL_ASSIGNED:-0}"
+RETRY_INTERVAL_SEC="${RETRY_INTERVAL_SEC:-30}"
 TMUX_SESSION=comfyui
 # shellcheck disable=SC2034  # remote_env で Colab VM に渡す
 SAVE_SESSION=comfyui-save

@@ -7,6 +7,6 @@ chcp 65001 >nul
 set "DISTRO_OPT="
 if defined COMFY_COLAB_WSL_DISTRO set "DISTRO_OPT=-d %COMFY_COLAB_WSL_DISTRO%"
 title ComfyUI on Colab
-wsl.exe %DISTRO_OPT% --cd "%~dp0." -- bash -lc "bash ./up.sh"
+wsl.exe %DISTRO_OPT% --cd "%~dp0." -- bash -l ./up.sh %*
 echo.
 pause
